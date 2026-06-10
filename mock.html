@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGV Seat Assistant 모의 테스트</title>
+  <link rel="stylesheet" href="content.css">
+  <style>
+    body { margin: 0; background: #111; color: #eee; font-family: Arial, sans-serif; }
+    main { width: min(900px, calc(100% - 40px)); margin: 40px auto; }
+    .showing { padding: 20px; border-radius: 12px; background: #222; }
+    .visitors { margin-top: 16px; padding: 16px 20px; border-radius: 12px; background: #222; }
+    .visitors .counts { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .count { width: 36px; height: 36px; border: 1px solid #777; border-radius: 6px; background: #333; color: #fff; cursor: pointer; }
+    .count.selected { background: #e71a0f; border-color: #e71a0f; }
+    .screen { margin: 60px 0 35px; padding: 8px; text-align: center; color: #222; background: #ddd; }
+    .seats { display: grid; grid-template-columns: repeat(9, 54px); gap: 10px; justify-content: center; }
+    .seat { height: 42px; border: 1px solid #777; border-radius: 6px; background: #333; color: #fff; cursor: pointer; }
+    .seat.selected { background: #e71a0f; }
+    .seat:disabled { cursor: not-allowed; opacity: .25; }
+    .checkout { display: grid; gap: 10px; width: 320px; margin: 40px auto; }
+    #mock-confirm { padding: 12px; border: 0; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    #mock-status { min-height: 22px; text-align: center; color: #b9f6ca; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="showing">
+      <h1>샘플 영화</h1>
+      <p>CGV 샘플극장 · IMAX관</p>
+      <p>2026.06.07 일요일 19:40</p>
+    </section>
+    <section class="visitors">
+      <h2>관람인원</h2>
+      <div class="counts">
+        <span>일반</span>
+        <button type="button" class="count">1</button>
+        <button type="button" class="count selected">2</button>
+        <button type="button" class="count">3</button>
+        <button type="button" class="count">4</button>
+      </div>
+    </section>
+    <div class="screen">SCREEN</div>
+    <section class="seats" aria-label="좌석 선택">
+      <button class="seat" data-seat="C20" aria-label="C20 선택 가능">C20</button>
+      <button class="seat" data-seat="C21" aria-label="C21 선택 가능">C21</button>
+      <button class="seat" data-seat="C22" disabled aria-label="C22 판매완료">C22</button>
+      <button class="seat" data-seat="F20" disabled aria-label="F20 판매완료">F20</button>
+      <button class="seat" data-seat="F21" disabled aria-label="F21 판매완료">F21</button>
+      <button class="seat" data-seat="G22" disabled aria-label="G22 판매완료">G22</button>
+      <button class="seat" data-seat="H23" disabled aria-label="H23 판매완료">H23</button>
+      <button class="seat" data-seat="I24" disabled aria-label="I24 판매완료">I24</button>
+      <button class="seat" data-seat="J25" disabled aria-label="J25 판매완료">J25</button>
+    </section>
+    <section class="checkout">
+      <output id="mock-selection">선택 좌석: 없음</output>
+      <button id="mock-confirm" type="button" disabled>모의 예약 확정</button>
+      <output id="mock-status"></output>
+    </section>
+  </main>
+  <script src="content.js"></script>
+  <script>
+    let selectedSeat = "";
+    const selection = document.getElementById("mock-selection");
+    const confirm = document.getElementById("mock-confirm");
+    const status = document.getElementById("mock-status");
+
+    document.querySelectorAll(".count").forEach((count) => {
+      count.addEventListener("click", () => {
+        document.querySelectorAll(".count").forEach((item) => item.classList.remove("selected"));
+        count.classList.add("selected");
+      });
+    });
+
+    document.querySelectorAll(".seat:not(:disabled)").forEach((seat) => {
+      seat.addEventListener("click", () => {
+        document.querySelectorAll(".seat").forEach((item) => item.classList.remove("selected"));
+        seat.classList.add("selected");
+        selectedSeat = seat.dataset.seat;
+        selection.textContent = `선택 좌석: ${selectedSeat}`;
+        confirm.disabled = false;
+        status.textContent = "";
+      });
+    });
+
+    confirm.addEventListener("click", () => {
+      status.textContent = `${selectedSeat} 모의 예약 완료 (실제 결제 없음)`;
+      confirm.disabled = true;
+    });
+  </script>
+</body>
+</html>

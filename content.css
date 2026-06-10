@@ -1,0 +1,83 @@
+#cgv-seat-assistant-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: grid;
+  gap: 8px;
+  width: 300px;
+  padding: 16px;
+  border: 1px solid #555;
+  border-radius: 10px;
+  background: #1b1b1b;
+  color: #fff;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 35%);
+  font: 13px/1.4 Arial, sans-serif;
+}
+
+#cgv-seat-assistant-panel strong {
+  font-size: 16px;
+}
+
+#cgv-seat-assistant-panel [data-showing] {
+  min-height: 18px;
+  color: #ffd54f;
+  font-weight: 600;
+}
+
+#cgv-seat-assistant-panel [data-config] {
+  display: flex;
+  gap: 14px;
+}
+
+#cgv-seat-assistant-panel [data-config] label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ddd;
+}
+
+#cgv-seat-assistant-panel [data-config] input {
+  width: 34px;
+  padding: 5px 4px;
+  border: 1px solid #666;
+  border-radius: 5px;
+  background: #2a2a2a;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+}
+
+#cgv-seat-assistant-panel [data-config] input:focus {
+  border-color: #e71a0f;
+  outline: none;
+}
+
+#cgv-seat-assistant-panel button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #e71a0f;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#cgv-seat-assistant-panel button[data-active="true"] { background: #00796b; }
+
+#cgv-seat-assistant-panel output[data-kind="error"] { color: #ff8a80; }
+#cgv-seat-assistant-panel output[data-kind="warning"] { color: #ffd180; }
+#cgv-seat-assistant-panel output[data-kind="success"] { color: #b9f6ca; }
+#cgv-seat-assistant-panel small { color: #bbb; }
+
+.cgv-seat-assistant-match {
+  outline: 4px solid #00e676 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px rgb(0 230 118 / 30%) !important;
+  animation: cgv-seat-assistant-pulse 1s ease-in-out infinite alternate !important;
+}
+
+@keyframes cgv-seat-assistant-pulse {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.5); }
+}

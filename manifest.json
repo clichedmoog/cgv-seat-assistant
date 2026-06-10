@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "CGV Seat Assistant",
+  "version": "1.0.0",
+  "description": "CGV 좌석 선택 화면을 자동 감시해 관람인원 수만큼 연속한 빈 좌석을 찾으면 알려줍니다.",
+  "permissions": ["notifications", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.cgv.co.kr/*",
+        "http://*.cgv.co.kr/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

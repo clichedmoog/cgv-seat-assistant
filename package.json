@@ -1,0 +1,9 @@
+{
+  "name": "cgv-seat-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node --check content.js && node test.js",
+    "mock": "open mock.html"
+  }
+}
